@@ -1,4 +1,4 @@
-// @ts-check
+
 import { test, expect } from '@playwright/test';
 
 test('launch playwright web', async ({ page }) => {
