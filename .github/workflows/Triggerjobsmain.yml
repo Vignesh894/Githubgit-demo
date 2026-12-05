@@ -1,0 +1,34 @@
+name: Trigger job workflow for reusable workflow 
+run-name: Trigger by ${{github.actor}}
+
+on:
+  
+  push:
+    branches:
+      -  main
+      - testloco
+  
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "40 17 5 12 *"
+
+  workflow_dispatch:
+    inputs:
+      browser-type:
+        description: "Choose browser"
+        type: choice
+        options: 
+          - System_Chrome
+          - System_Edge
+          - Mobile_Firefox
+          - Mobile_Safari
+        default: System_Chrome
+        
+jobs:
+  triggering:
+    name: Triggering this to run the reusable workflow
+    uses: ./.github/workflows/reusable_workflow.yml
+    with: 
+      browser-type: ${{ inputs.browser-type}}

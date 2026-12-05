@@ -1,0 +1,71 @@
+name: Reusable workflow
+run-name: Executed by ${{github.actor}} and ${{github.ref}}
+env:
+ nodeversion: "20"
+
+on:
+  workflow_call:
+    inputs:
+        browser-type: 
+        required: true
+        type: string
+
+jobs:
+ E2E:
+   name: To run in types of 4 cases
+   timeout-minutes: 10
+
+   strategy:
+    matrix:
+      mobile-type: [Mobile_Firefox, Mobile_Safari]
+
+   runs-on: ubuntu-latest
+
+   steps:
+    - name: repo cloning
+      uses: actions/checkout@v7
+
+    - name: Cloning completed
+      run : echo "Cloning completed"
+
+    - name: node installation
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ env.nodeversion}}
+        cache: npm
+     
+
+    - name: Run the npm ci command to install the dependencies from lock file
+      run: npm ci
+
+    - name: Installing Playwright browsers
+      run: npx playwright install
+
+    - name: Execute test case with system edge
+      run: ${{secrets.BRO1}}
+
+
+    - name: Execute 1st time case
+      run: ${{vars.BRO2}}
+
+    - name: Executed via phone
+      run: npx playwright test --project=${{matrix.mobile-type}}
+
+    - name: Uploading the report
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+         name: Execution report of latest
+         path: playwright-report
+
+Artifacts_dowload:
+   needs: E2E
+   name: Downloading the above job E2E report stored in github artifacts storage
+   runs-on: ubuntu-latest
+   
+   steps:
+     - name: Download the report
+       uses: actions/download-artifact@v7
+       with:
+         name: playwright-report
+      
