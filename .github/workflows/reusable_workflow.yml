@@ -7,8 +7,8 @@ on:
   workflow_call:
     inputs:
         browser-type: 
-        required: true
-        type: string
+          required: true
+          type: string
 
 jobs:
  E2E:
@@ -55,17 +55,17 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v7
       with:
-         name: Execution report of latest
+         name: Execution_report_of_current
          path: playwright-report
 
-Artifacts_dowload:
-   needs: E2E
-   name: Downloading the above job E2E report stored in github artifacts storage
-   runs-on: ubuntu-latest
+ Artifacts_dowload:
+    needs: E2E
+    name: Downloading the above job E2E report stored in github artifacts storage
+    runs-on: ubuntu-latest
    
-   steps:
-     - name: Download the report
-       uses: actions/download-artifact@v7
-       with:
-         name: playwright-report
+    steps:
+      - name: Download the report
+        uses: actions/download-artifact@v7
+        with:
+          name: Execution_report_of_current
       
