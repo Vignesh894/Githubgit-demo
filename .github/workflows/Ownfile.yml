@@ -2,8 +2,8 @@ name: My own test run
 run-name: Executed by "${{github.actor}}"
 
 on:
-  push: 
-   branches: [main]
+  # push: 
+  #  branches: [main]
   
   workflow_dispatch:
 
