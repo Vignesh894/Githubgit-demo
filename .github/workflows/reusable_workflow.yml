@@ -17,7 +17,7 @@ jobs:
 
    strategy:
      matrix:
-       mobile-type: ["Mobile_Firefox", "Mobile_Safari", "${{vars.BRO2}}", "${{secrets.BRO1}}"]
+       mobile-type: [Mobile_Firefox, Mobile_Safari]
 
    runs-on: ubuntu-latest
 
