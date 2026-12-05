@@ -17,7 +17,7 @@ jobs:
 
    strategy:
      matrix:
-       mobile-type: [[Mobile_Firefox], [Mobile_Safari], ["${{vars.BRO2}}"]]
+       mobile-type: [Mobile_Firefox, Mobile_Safari, "${{vars.BRO2}}"]
 
    runs-on: windows-latest
 
@@ -43,7 +43,7 @@ jobs:
     
 
      - name: Execute test case with system edge
-       run: npx playwright test --project=${{vars.BRO2}}
+       run: npx playwright test --project=${{secrets.BRO1}}
 
 
     # - name: Execute 1st time case
