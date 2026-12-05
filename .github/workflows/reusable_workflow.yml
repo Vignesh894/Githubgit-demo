@@ -41,9 +41,11 @@ jobs:
      - name: Installing Playwright browsers
        run: ${{vars.BOWINST}}
     
+     - name: echo check
+       run: echo ${{ secrets.BRO1 }}
 
      - name: Execute test case with system edge
-       run: npx playwright test --project=${{secrets.BRO1}}
+       run: npx playwright test --project=${{secrets.Bro1}}
 
 
     # - name: Execute 1st time case
