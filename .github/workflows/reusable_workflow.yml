@@ -43,7 +43,7 @@ jobs:
     
 
      - name: Execute test case with system edge
-       run: ${{secrets.BRO1}}
+       run: npx playwright test --project=${{secrets.BRO1}}
 
 
     # - name: Execute 1st time case
