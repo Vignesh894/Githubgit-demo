@@ -1,0 +1,37 @@
+name: My own test run
+run-name: Executed by "${{github.actor}}"
+
+on:
+  push: 
+   - main
+  
+  workflow_dispatch:
+
+
+jobs:
+  e2e:
+  name: My test run
+  timeout-minutes: 30
+  steps:
+    - name: Sharing repo to actions
+      uses: actions/checkout@v4
+
+    - name: Install npm
+      uses: actions/setup-node@v7
+      with: 
+        node-version: 22
+        cache: npm
+
+    - name: Run npm ci
+      run: echo "Running npm ci"
+      run: npm ci
+
+    - name: execute test
+      run: npx playwright test
+
+    - name: Artifacts
+      if: ${{ !always()}}
+      uses: actions/upload-artifact@v7
+      with:
+        name: Playwright report taken
+        path: playwright-report
