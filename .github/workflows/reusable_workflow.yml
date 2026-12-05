@@ -17,29 +17,29 @@ jobs:
 
    strategy:
      matrix:
-      mobile-type: [Mobile_Firefox, Mobile_Safari, "${{vars.BRO2}}", "${{secrets.BRO1}}"]
+       mobile-type: [Mobile_Firefox, Mobile_Safari, "${{vars.BRO2}}", "${{secrets.BRO1}}"]
 
    runs-on: ubuntu-latest
 
    steps:
-    - name: repo cloning
-      uses: actions/checkout@v7
+     - name: repo cloning
+       uses: actions/checkout@v7
 
-    - name: Cloning completed
-      run : echo "Cloning completed"
+     - name: Cloning completed
+       run : echo "Cloning completed"
 
-    - name: node installation
-      uses: actions/setup-node@v7
-      with:
-        node-version: ${{ env.nodeversion}}
-        cache: npm
+     - name: node installation
+       uses: actions/setup-node@v7
+       with:
+         node-version: ${{ env.nodeversion}}
+         cache: npm
      
 
-    - name: Run the npm ci command to install the dependencies from lock file
-      run: ${{secrets.NPMCI}}
+     - name: Run the npm ci command to install the dependencies from lock file
+       run: ${{secrets.NPMCI}}
 
-    - name: Installing Playwright browsers
-      run: ${{vars.BOWINST}}
+     - name: Installing Playwright browsers
+       run: ${{vars.BOWINST}}
     
 
     # - name: Execute test case with system edge
@@ -49,13 +49,13 @@ jobs:
     # - name: Execute 1st time case
     #   run: ${{vars.BRO2}}
 
-    - name: Executed via matrix all the 4
-      run: npx playwright test --project=${{matrix.mobile-type}}
+     - name: Executed via matrix all the 4
+       run: npx playwright test --project=${{matrix.mobile-type}}
 
-    - name: Uploading the report
-      if: always()
-      uses: actions/upload-artifact@v7
-      with:
+     - name: Uploading the report
+       if: always()
+       uses: actions/upload-artifact@v7
+       with:
          name: Execution_report_of_current
          path: playwright-report
 
