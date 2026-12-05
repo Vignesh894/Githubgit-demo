@@ -17,7 +17,7 @@ jobs:
 
    strategy:
      matrix:
-       mobile-type: ["Mobile_Firefox", "Mobile_Safari", "${{vars.BRO2}}", "${{secrets.BRO1}}"]
+       mobile-type: [Mobile_Firefox, Mobile_Safari, "${{vars.BRO2}}", "${{secrets.BRO1}}"]
 
    runs-on: ubuntu-latest
 
@@ -33,7 +33,7 @@ jobs:
        with:
          node-version: ${{ env.nodeversion}}
          cache: npm
-     
+   
 
      - name: Run the npm ci command to install the dependencies from lock file
        run: ${{secrets.NPMCI}}
