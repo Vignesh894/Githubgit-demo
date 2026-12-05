@@ -17,7 +17,7 @@ jobs:
 
    strategy:
      matrix:
-       mobile-type: [Mobile_Firefox, Mobile_Safari]
+       mobile-type: [[Mobile_Firefox], [Mobile_Safari], ["${{vars.BRO2}}"]]
 
    runs-on: windows-latest
 
