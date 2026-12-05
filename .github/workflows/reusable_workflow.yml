@@ -36,7 +36,7 @@ jobs:
    
 
      - name: Run the npm ci command to install the dependencies from lock file
-       run: ${{ secrets.NPMCI_ID}}
+       run: ${{secrets.NPMCI_ID}}
 
      - name: Installing Playwright browsers
        run: ${{vars.BOWINST}}
