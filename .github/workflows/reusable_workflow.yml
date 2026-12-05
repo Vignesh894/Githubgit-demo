@@ -1,7 +1,7 @@
 name: Reusable workflow
 run-name: Executed by ${{github.actor}} and ${{github.ref}}
 env:
- nodeversion: "20"
+ nodeversion: "23"
 
 on:
   workflow_call:
@@ -36,10 +36,11 @@ jobs:
      
 
     - name: Run the npm ci command to install the dependencies from lock file
-      run: npm ci
+      run: ${{secrets.NPMCI}}
 
     - name: Installing Playwright browsers
-      run: npx playwright install
+      run: ${{vars.BOWINST}}
+    
 
     - name: Execute test case with system edge
       run: ${{secrets.BRO1}}
