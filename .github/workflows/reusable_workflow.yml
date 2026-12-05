@@ -17,7 +17,7 @@ jobs:
 
    strategy:
     matrix:
-      mobile-type: [Mobile_Firefox, Mobile_Safari]
+      mobile-type: ["Mobile_Firefox", "Mobile_Safari", "${{vars.BRO2}}", "${{secrets.BRO1}}"]
 
    runs-on: ubuntu-latest
 
@@ -36,20 +36,20 @@ jobs:
      
 
     - name: Run the npm ci command to install the dependencies from lock file
-      run: npm ci
+      run: ${{secrets.NPMCI}}
 
     - name: Installing Playwright browsers
       run: ${{vars.BOWINST}}
     
 
-    - name: Execute test case with system edge
-      run: ${{secrets.BRO1}}
+    # - name: Execute test case with system edge
+    #   run: ${{secrets.BRO1}}
 
 
-    - name: Execute 1st time case
-      run: ${{vars.BRO2}}
+    # - name: Execute 1st time case
+    #   run: ${{vars.BRO2}}
 
-    - name: Executed via phone
+    - name: Executed via matrix all the 4
       run: npx playwright test --project=${{matrix.mobile-type}}
 
     - name: Uploading the report
