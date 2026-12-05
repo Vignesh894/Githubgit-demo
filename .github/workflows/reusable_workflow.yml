@@ -19,7 +19,7 @@ jobs:
      matrix:
        mobile-type: ["Mobile_Firefox", "Mobile_Safari", "${{vars.BRO2}}"]
 
-   runs-on: ubuntu-latest
+   runs-on: windows-latest
 
    steps:
      - name: repo cloning
