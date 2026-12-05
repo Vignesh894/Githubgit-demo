@@ -62,7 +62,7 @@ export default defineConfig({
       use: { ...devices['iPhone 13'] },
     },
 
-    /* Test against branded browsers. wwsdfdd*/
+    /* Test against branded browsers. wwsdfddddd*/
     {
       name: 'System_Edge',
       use: { ...devices['Desktop Edge'], channel: 'msedge' },
