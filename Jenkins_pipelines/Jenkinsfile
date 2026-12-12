@@ -1,0 +1,51 @@
+pipeline{
+ 
+//  agent any
+ agent{
+  node{
+      label 'any'
+  }
+ }   
+    
+ tools{
+     nodejs 'NodeJS-26'
+ }   
+    
+ environment{
+     CI = 'true'
+   
+ }   
+ 
+ options {
+     timeout(time: 30, unit: 'MINUTES')
+ }
+    
+ triggers{
+    //  cron('* * * * *')
+    //  githubPush()
+     pollSCM('* * * * *')
+ }   
+  stages{
+      stage('Cloning the repo'){
+          steps{
+            git branch: 'main', credentialsId: 'Github_Credentials', url: 'https://github.com/Vignesh894/Githubgit-demo.git'
+          }
+      }
+      stage("Start command"){
+         steps{
+             bat '''
+             echo "Started at %BUILD_NUMBER%"
+             call npm ci
+             call npx playwright install
+             call npx playwright test
+             echo Ended
+             '''
+         }
+      }
+  }  
+  post{
+     always{
+        archiveArtifacts artifacts: 'playwright-report/**' 
+     }
+  }
+}
